@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS CRM - Customer Relationship Management">
+  <title>NEXUS CRM | نظام إدارة علاقات العملاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><i class="fa-solid fa-layer-group"></i></div>
+      <div><strong>NEXUS</strong><small>CRM PLATFORM</small></div>
+      <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="workspace"><span class="workspace-dot"></span><span>مساحة العمل الرئيسية</span><i class="fa-solid fa-chevron-down"></i></div>
+    <nav class="nav-menu">
+      <span class="nav-label">الرئيسية</span>
+      <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i><span>لوحة التحكم</span></button>
+      <span class="nav-label">إدارة العلاقات</span>
+      <button class="nav-item" data-page="customers"><i class="fa-solid fa-users"></i><span>العملاء</span><b id="navCustomersCount">0</b></button>
+      <button class="nav-item" data-page="leads"><i class="fa-solid fa-filter-circle-dollar"></i><span>الفرص البيعية</span><b id="navLeadsCount">0</b></button>
+      <button class="nav-item" data-page="tasks"><i class="fa-solid fa-list-check"></i><span>المهام والمتابعات</span><b id="navTasksCount">0</b></button>
+      <button class="nav-item" data-page="activities"><i class="fa-solid fa-clock-rotate-left"></i><span>سجل التواصل</span></button>
+      <span class="nav-label">التحليلات والإعدادات</span>
+      <button class="nav-item" data-page="reports"><i class="fa-solid fa-chart-pie"></i><span>التقارير</span></button>
+      <button class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i><span>الإعدادات والنسخ الاحتياطي</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon"><i class="fa-regular fa-lightbulb"></i></div><strong>نصيحة سريعة</strong><p>سجّل كل تواصل مع العميل للحفاظ على سجل واضح للعلاقة.</p></div>
+      <div class="profile-mini"><div class="profile-avatar">ZA</div><div><strong>مسؤول النظام</strong><small>مدير مساحة العمل</small></div><i class="fa-solid fa-ellipsis"></i></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="icon-btn menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>مساحة العمل</span><i class="fa-solid fa-chevron-left"></i><strong id="pageTitle">لوحة التحكم</strong></div>
+      </div>
+      <div class="topbar-left">
+        <label class="global-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch" placeholder="ابحث عن عميل أو فرصة..."><kbd>Ctrl K</kbd></label>
+        <button class="icon-btn" id="themeToggle" title="تغيير المظهر"><i class="fa-regular fa-moon"></i></button>
+        <button class="icon-btn notification-btn" id="notificationBtn" title="المهام المتأخرة"><i class="fa-regular fa-bell"></i><span id="notificationDot"></span></button>
+        <div class="top-avatar">ZA</div>
+      </div>
+    </header>
+
+    <div class="content-wrap">
+      <section class="page active" id="dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">OVERVIEW / <span id="currentDate"></span></div><h1>أهلاً بك، أحمد <span class="wave">✦</span></h1><p>إليك ملخص أداء علاقات العملاء ونشاط المبيعات.</p></div>
+          <div class="heading-actions"><button class="btn btn-light" id="exportQuickBtn"><i class="fa-solid fa-download"></i> تصدير تقرير</button><button class="btn btn-primary" id="quickAddBtn"><i class="fa-solid fa-plus"></i> إضافة عميل</button></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>إجمالي العملاء</span><span class="stat-icon purple"><i class="fa-solid fa-users"></i></span></div><strong id="totalCustomers">0</strong><div class="stat-foot"><span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> <b id="newCustomers">0</b></span><span>عميل جديد هذا الشهر</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>العملاء النشطون</span><span class="stat-icon green"><i class="fa-solid fa-user-check"></i></span></div><strong id="activeCustomers">0</strong><div class="stat-foot"><span class="muted">من إجمالي قاعدة العملاء</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>قيمة الفرص البيعية</span><span class="stat-icon orange"><i class="fa-solid fa-sack-dollar"></i></span></div><strong id="pipelineValue">0</strong><div class="stat-foot"><span class="muted">قيمة الفرص المفتوحة</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>مهام تحتاج متابعة</span><span class="stat-icon red"><i class="fa-solid fa-calendar-exclamation"></i></span></div><strong id="pendingTasks">0</strong><div class="stat-foot"><span class="muted">مفتوحة أو متأخرة</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>نمو العملاء</h3><p>عدد العملاء الجدد خلال آخر 6 أشهر</p></div><span class="panel-tag">آخر 6 أشهر</span></div><div class="chart-wrap"><canvas id="growthChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>توزيع العملاء</h3><p>حسب نوع الحساب</p></div></div><div class="chart-wrap small-chart"><canvas id="categoryChart"></canvas></div><div class="legend-row"><span><i class="legend-dot purple-dot"></i> أفراد</span><span><i class="legend-dot green-dot"></i> شركات</span></div></article>
+          <article class="panel pipeline-panel"><div class="panel-heading"><div><h3>مسار المبيعات</h3><p>توزيع الفرص حسب المرحلة</p></div><button class="text-btn" data-goto="leads">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><div id="pipelineSummary" class="pipeline-summary"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>المهام القادمة</h3><p>أقرب المتابعات المستحقة</p></div><button class="text-btn" data-goto="tasks">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><div id="upcomingTasks" class="upcoming-list"></div></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h3>أحدث العملاء</h3><p>آخر العملاء الذين تمت إضافتهم للنظام</p></div><button class="text-btn" data-goto="customers">كل العملاء <i class="fa-solid fa-arrow-left"></i></button></div><div class="table-scroll"><table><thead><tr><th>العميل</th><th>بيانات التواصل</th><th>النوع</th><th>الحالة</th><th>تاريخ الإضافة</th><th></th></tr></thead><tbody id="recentCustomersTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="customers">
+        <div class="page-heading"><div><div class="eyebrow">RELATIONSHIP MANAGEMENT</div><h1>إدارة العملاء</h1><p>قاعدة بيانات مركزية لكل العملاء وجهات الاتصال.</p></div><div class="heading-actions"><button class="btn btn-light" id="exportCustomersBtn"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button><button class="btn btn-primary" id="addCustomerBtn"><i class="fa-solid fa-plus"></i> عميل جديد</button></div></div>
+        <div class="panel filters-panel"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchCustomers" placeholder="ابحث بالاسم أو البريد أو الهاتف..."></div><select id="filterStatus"><option value="">كل الحالات</option><option value="active">نشط</option><option value="vip">VIP</option><option value="inactive">غير نشط</option></select><select id="filterCategory"><option value="">كل الأنواع</option><option value="individual">فرد</option><option value="company">شركة</option></select><button class="btn btn-light btn-sm" id="clearFilters">إعادة ضبط</button></div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h3>قائمة العملاء <span class="count-pill" id="customerCount">0</span></h3><p id="tableInfo">كل العملاء المسجلين في النظام</p></div><div class="table-tools"><select id="customerSort"><option value="newest">الأحدث أولاً</option><option value="oldest">الأقدم أولاً</option><option value="name">الاسم</option><option value="balance">أعلى قيمة</option></select></div></div><div class="table-scroll"><table><thead><tr><th><input type="checkbox" id="selectAllCustomers"></th><th>العميل</th><th>البريد الإلكتروني</th><th>رقم الهاتف</th><th>النوع</th><th>الحالة</th><th>القيمة التقديرية</th><th>الإجراءات</th></tr></thead><tbody id="customersTable"></tbody></table></div><div class="table-footer"><span id="customerTableInfo"></span><div id="pagination" class="pagination"></div></div></div>
+      </section>
+
+      <section class="page" id="leads">
+        <div class="page-heading"><div><div class="eyebrow">SALES PIPELINE</div><h1>الفرص البيعية</h1><p>تابع العملاء المحتملين وحوّل الفرص إلى صفقات ناجحة.</p></div><div class="heading-actions"><button class="btn btn-primary" id="addLeadBtn"><i class="fa-solid fa-plus"></i> إضافة فرصة</button></div></div>
+        <div class="stats-strip" id="leadStats"></div>
+        <div class="panel filters-panel"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchLeads" placeholder="ابحث عن فرصة أو جهة اتصال..."></div><select id="leadStageFilter"><option value="">كل المراحل</option><option value="new">جديدة</option><option value="contacted">تم التواصل</option><option value="proposal">عرض سعر</option><option value="negotiation">تفاوض</option><option value="won">ناجحة</option><option value="lost">خاسرة</option></select><select id="leadSourceFilter"><option value="">كل المصادر</option><option value="website">الموقع</option><option value="social">السوشيال ميديا</option><option value="referral">ترشيح</option><option value="ads">إعلان</option><option value="other">أخرى</option></select></div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h3>قائمة الفرص</h3><p>إدارة مراحل البيع والقيمة المتوقعة وتاريخ الإغلاق.</p></div><span class="panel-tag">Sales CRM</span></div><div class="table-scroll"><table><thead><tr><th>الفرصة</th><th>جهة الاتصال</th><th>المصدر</th><th>المرحلة</th><th>القيمة المتوقعة</th><th>تاريخ الإغلاق</th><th>الإجراءات</th></tr></thead><tbody id="leadsTable"></tbody></table></div><div class="table-footer"><span id="leadsInfo"></span></div></div>
+      </section>
+
+      <section class="page" id="tasks">
+        <div class="page-heading"><div><div class="eyebrow">TASKS & FOLLOW UPS</div><h1>المهام والمتابعات</h1><p>لا تفوّت أي مكالمة أو اجتماع أو موعد متابعة.</p></div><div class="heading-actions"><button class="btn btn-primary" id="addTaskBtn"><i class="fa-solid fa-plus"></i> مهمة جديدة</button></div></div>
+        <div class="task-summary" id="taskSummary"></div>
+        <div class="panel filters-panel"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchTasks" placeholder="ابحث في المهام..."></div><select id="taskStatusFilter"><option value="">كل المهام</option><option value="open">مفتوحة</option><option value="done">مكتملة</option></select><select id="taskPriorityFilter"><option value="">كل الأولويات</option><option value="high">عالية</option><option value="medium">متوسطة</option><option value="low">منخفضة</option></select></div>
+        <div class="task-layout"><div class="panel task-list-panel"><div class="panel-heading"><div><h3>قائمة المهام</h3><p>المهام مرتبة حسب تاريخ الاستحقاق</p></div></div><div id="tasksList" class="tasks-list"></div></div><aside class="panel task-side"><div class="panel-heading"><div><h3>نظرة سريعة</h3><p>حالة المتابعات</p></div></div><div id="taskBreakdown"></div><div class="side-tip"><i class="fa-regular fa-bell"></i><div><strong>تذكير</strong><p>راجع المهام المتأخرة يوميًا للحفاظ على جودة المتابعة.</p></div></div></aside></div>
+      </section>
+
+      <section class="page" id="activities">
+        <div class="page-heading"><div><div class="eyebrow">CUSTOMER TOUCHPOINTS</div><h1>سجل التواصل</h1><p>احتفظ بتاريخ المكالمات والاجتماعات والرسائل مع كل عميل.</p></div><div class="heading-actions"><button class="btn btn-primary" id="addActivityBtn"><i class="fa-solid fa-plus"></i> تسجيل تواصل</button></div></div>
+        <div class="panel filters-panel"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchActivities" placeholder="ابحث في سجل التواصل..."></div><select id="activityTypeFilter"><option value="">كل أنواع التواصل</option><option value="call">مكالمة</option><option value="meeting">اجتماع</option><option value="email">بريد إلكتروني</option><option value="whatsapp">واتساب</option><option value="note">ملاحظة</option></select></div>
+        <div class="panel activity-panel"><div class="panel-heading"><div><h3>الأنشطة الأخيرة</h3><p>سجل زمني لكل التفاعلات المسجلة.</p></div><span class="panel-tag" id="activityCount">0 نشاط</span></div><div id="activitiesTimeline" class="timeline"></div></div>
+      </section>
+
+      <section class="page" id="reports">
+        <div class="page-heading"><div><div class="eyebrow">BUSINESS INSIGHTS</div><h1>التقارير والتحليلات</h1><p>قراءة مبسطة لأداء قاعدة العملاء والفرص البيعية.</p></div><div class="heading-actions"><button class="btn btn-light" id="exportReportBtn"><i class="fa-solid fa-download"></i> تصدير البيانات</button></div></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>معدل تحويل الفرص</span><span class="stat-icon green"><i class="fa-solid fa-bullseye"></i></span></div><strong id="conversionRate">0%</strong><div class="stat-foot"><span class="muted">الفرص الناجحة من إجمالي الفرص</span></div></article><article class="stat-card"><div class="stat-top"><span>متوسط قيمة الفرصة</span><span class="stat-icon purple"><i class="fa-solid fa-coins"></i></span></div><strong id="avgLeadValue">0</strong><div class="stat-foot"><span class="muted">لجميع الفرص المسجلة</span></div></article><article class="stat-card"><div class="stat-top"><span>إجمالي الأنشطة</span><span class="stat-icon orange"><i class="fa-solid fa-comments"></i></span></div><strong id="totalActivities">0</strong><div class="stat-foot"><span class="muted">مكالمات واجتماعات ورسائل</span></div></article><article class="stat-card"><div class="stat-top"><span>المهام المكتملة</span><span class="stat-icon blue"><i class="fa-solid fa-check-double"></i></span></div><strong id="completedTasks">0</strong><div class="stat-foot"><span class="muted">إجمالي المهام المنجزة</span></div></article></div>
+        <div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-heading"><div><h3>قيمة الفرص حسب المرحلة</h3><p>قيمة المبيعات المتوقعة في كل مرحلة</p></div></div><div class="chart-wrap"><canvas id="leadValueChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h3>مصادر العملاء المحتملين</h3><p>كيف وصل العملاء إلينا؟</p></div></div><div class="chart-wrap small-chart"><canvas id="leadSourceChart"></canvas></div></article></div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE PREFERENCES</div><h1>الإعدادات والنسخ الاحتياطي</h1><p>تحكم في بياناتك ومظهر مساحة العمل.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-card"><div class="settings-title"><span class="settings-icon"><i class="fa-solid fa-palette"></i></span><div><h3>المظهر</h3><p>خصص شكل لوحة التحكم.</p></div></div><div class="setting-row"><div><strong>الوضع الداكن</strong><small>تفعيل الألوان الداكنة للواجهة.</small></div><label class="switch"><input type="checkbox" id="darkModeSwitch"><span></span></label></div></article>
+          <article class="panel settings-card"><div class="settings-title"><span class="settings-icon"><i class="fa-solid fa-database"></i></span><div><h3>البيانات والنسخ الاحتياطي</h3><p>بياناتك محفوظة محليًا على هذا المتصفح.</p></div></div><div class="backup-actions"><button class="btn btn-primary" id="exportDataBtn"><i class="fa-solid fa-file-export"></i> تنزيل نسخة احتياطية</button><button class="btn btn-light" id="importDataBtn"><i class="fa-solid fa-file-import"></i> استيراد نسخة</button><input type="file" id="importFile" accept=".json" hidden></div><div class="setting-note"><i class="fa-solid fa-circle-info"></i> النسخة الاحتياطية تشمل العملاء والفرص والمهام وسجل التواصل والإعدادات.</div></article>
+          <article class="panel settings-card danger-zone"><div class="settings-title"><span class="settings-icon danger"><i class="fa-solid fa-triangle-exclamation"></i></span><div><h3>منطقة الإجراءات الحساسة</h3><p>احذف بيانات التجربة للبدء من جديد.</p></div></div><button class="btn btn-danger" id="clearAllBtn"><i class="fa-solid fa-trash"></i> إعادة ضبط بيانات النظام</button><p class="danger-caption">سيتم حذف كل البيانات المحلية نهائيًا بعد التأكيد.</p></article>
+          <article class="panel settings-card"><div class="settings-title"><span class="settings-icon"><i class="fa-solid fa-circle-info"></i></span><div><h3>حول النظام</h3><p>NEXUS CRM — إصدار تجريبي متقدم.</p></div></div><div class="about-list"><div><span>الإصدار</span><strong>2.0.0</strong></div><div><span>نوع التطبيق</span><strong>Static Web Application</strong></div><div><span>التخزين</span><strong>LocalStorage</strong></div><div><span>اللغة</span><strong>العربية</strong></div></div></article>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 NEXUS CRM. جميع الحقوق محفوظة.</span><span>صُنع لإدارة علاقات أفضل <i class="fa-solid fa-heart"></i></span></footer>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">NEW RECORD</span><h2 id="modalTitle">إضافة سجل جديد</h2></div><button class="icon-btn" id="modalClose"><i class="fa-solid fa-xmark"></i></button></div><div id="modalBody"></div></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
